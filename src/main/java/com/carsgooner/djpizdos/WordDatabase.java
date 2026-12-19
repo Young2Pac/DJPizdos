@@ -1583,28 +1583,3 @@ package com.carsgooner.djpizdos;
             );
         }
     }
-
-## 5. Сохраняем файл
-
-- Нажми **Commit changes...**.
-- Оставь **Commit directly to the main branch**.
-- Нажми **Commit changes**.
-
-## 6. Проверь расположение файла
-
-```text
-DJPizdos
-├── .github
-│   └── workflows
-│       └── build.yml
-├── README.md
-├── build.gradle
-├── settings.gradle
-└── src
-    └── main
-        ├── AndroidManifest.xml
-        └── java
-            └── com
-                └── carsgooner
-                    └── djpizdos
-                        └── WordDatabase.java
