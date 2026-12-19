@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
 
     <application
+        android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher"
         android:allowBackup="false"
         android:label="DJ ПИЗДОС"
         android:resizeableActivity="true"
