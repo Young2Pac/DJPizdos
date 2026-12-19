@@ -2,9 +2,7 @@ name: Build DJ PIZDOS APK
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -12,104 +10,42 @@ permissions:
 
 jobs:
   build:
-    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Check project readiness
-        id: project
-        run: |
-          READY=true
-
-          for FILE in \
-            "settings.gradle" \
-            "build.gradle" \
-            "src/main/AndroidManifest.xml" \
-            "src/main/java/com/carsgooner/djpizdos/MainActivity.java" \
-            "src/main/java/com/carsgooner/djpizdos/WordDatabase.java" \
-            "src/main/java/com/carsgooner/djpizdos/AdultDatabase.java" \
-            "src/main/java/com/carsgooner/djpizdos/NameDatabase.java" \
-            "src/main/res/drawable/ic_djpizdos.xml" \
-            "src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
-          do
-            if [ ! -f "$FILE" ]; then
-              echo "Waiting for file: $FILE"
-              READY=false
-            fi
-          done
-
-          echo "ready=$READY" >> "$GITHUB_OUTPUT"
-
-          if [ "$READY" = false ]; then
-            echo "Project is not complete yet. APK build skipped."
-          else
-            echo "All project files are ready."
-          fi
-
-      - name: Setup Java 17
-        if: steps.project.outputs.ready == 'true'
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Configure Android SDK
-        if: steps.project.outputs.ready == 'true'
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
           echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           echo "sdk.dir=$ANDROID_HOME" > local.properties
 
-      - name: Install Android SDK packages
-        if: steps.project.outputs.ready == 'true'
+      - name: Install SDK
         run: |
-          sdkmanager --version
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
-      - name: Setup Gradle
-        if: steps.project.outputs.ready == 'true'
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Check project files
-        if: steps.project.outputs.ready == 'true'
+      - name: Build APK
         run: |
-          echo "Project structure:"
-          ls -la
-          find src -type f
-
-      - name: Build DJ PIZDOS APK
-        if: steps.project.outputs.ready == 'true'
-        run: |
+          test -f src/main/java/com/carsgooner/djpizdos/MainActivity.java
           gradle clean assembleDebug --no-daemon --stacktrace
 
       - name: Prepare APK
-        if: steps.project.outputs.ready == 'true'
         run: |
           mkdir -p output
+          cp build/outputs/apk/debug/*.apk output/DJ-PIZDOS-v1.0.apk
 
-          APK=$(find build/outputs/apk/debug -type f -name "*.apk" | head -n 1)
-
-          if [ -z "$APK" ]; then
-            echo "ERROR: APK file not found!"
-            exit 1
-          fi
-
-          cp "$APK" output/DJ-PIZDOS-v1.0.apk
-
-          echo "DJ PIZDOS APK successfully prepared!"
-          ls -lh output/
-
-      - name: Upload DJ PIZDOS APK
-        if: steps.project.outputs.ready == 'true'
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: DJ-PIZDOS-Android-v1.0
           path: output/DJ-PIZDOS-v1.0.apk
-          if-no-files-found: error
           retention-days: 30
