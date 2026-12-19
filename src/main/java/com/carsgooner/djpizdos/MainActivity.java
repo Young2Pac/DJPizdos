@@ -530,14 +530,52 @@ public class MainActivity extends Activity {
         add(left, title);
         gap(left, 5);
 
-        add(
-                left,
-                text(
-                        "Талант — дело второстепенное.",
-                        14,
-                        GRAY
-                )
+               final String[] startupPhrases = {
+                "Да? а нахуй вам не пойти?",
+                "Я имею право!",
+                "Право деменции",
+                "На каком основании",
+                "Я сучка? Ты чо охуел?!",
+                "У тебя даже флага нет",
+                "Я выебу то, что ты сенатор",
+                "Что не так?",
+                "Что? Не так?",
+                "Вы простите меня, вы простите меня",
+                "Ти Пиль паст",
+                "Вызывай полицию, я из Москвы",
+                "Вы никто! И звать вас никта"
+        };
+
+        String previousPhrase = prefs.getString(
+                "last_startup_phrase", ""
         );
+
+        String selectedPhrase;
+
+        do {
+            selectedPhrase = startupPhrases[
+                    random.nextInt(startupPhrases.length)
+            ];
+        } while (
+                startupPhrases.length > 1
+                && selectedPhrase.equals(previousPhrase)
+        );
+
+        prefs.edit()
+                .putString("last_startup_phrase", selectedPhrase)
+                .apply();
+
+        TextView phraseView = text(
+                selectedPhrase,
+                14,
+                GRAY
+        );
+
+        phraseView.setSingleLine(false);
+        phraseView.setGravity(Gravity.START);
+        phraseView.setLineSpacing(dp(2), 1.0f);
+
+        add(left, phraseView);
 
         gap(left, 22);
 
