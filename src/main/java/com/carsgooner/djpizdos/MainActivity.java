@@ -485,7 +485,7 @@ public class MainActivity extends Activity {
 
         LinearLayout top = layout(true);
 
-        weight(top, text("CARSGOONER PROD.", 12, BLACK));
+        weight(top, text("CARSGOONER ЛАБОРАТОРИЯ ТЕХНОЛОГИЙ 2027", 12, BLACK));
 
         TextView version = text("VOL. 01", 12, BLACK);
         version.setGravity(Gravity.END);
@@ -875,7 +875,7 @@ public class MainActivity extends Activity {
         gap(root, 20);
 
         TextView footer = text(
-                "CARSGOONER PROD.  /  DJ ПИЗДОС 1.0",
+                "CARSGOONER ЛАБОРАТОРИЯ ТЕХНОЛОГИЙ 2027  /  DJ ПИЗДОС 1.0",
                 11,
                 GRAY
         );
@@ -1194,7 +1194,7 @@ public class MainActivity extends Activity {
 
         intent.putExtra(
                 Intent.EXTRA_TEXT,
-                s + "\n\nDJ ПИЗДОС\nCARSGOONER PROD."
+                s + "\n\nDJ ПИЗДОС\nCARSGOONER ЛАБОРАТОРИЯ ТЕХНОЛОГИЙ 2027"
         );
 
         startActivity(
